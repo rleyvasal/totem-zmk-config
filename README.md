@@ -41,7 +41,7 @@ set in `config/totem.conf`, plus the small Totem module in this repo.
 - **Stable split link.** 15 ms connection interval with a 4 s timeout while
   typing, 60 ms when idle, and +8 dBm transmit power.
 - **Live keymap editing.** ZMK Studio and Runtime Config on the left half, for
-  the [ZMK Next Configurator](https://github.com/rleyvasal/zmk-next-configurator).
+  the [ZMK Next Configurator](https://rleyvasal.github.io/zmk-next-configurator/).
   The configurator also shows the keyboard's log and battery levels.
 - **Diagnostics.** A journal of connections, disconnects, boots and battery
   survives restarts and power loss; read it over USB. See
@@ -51,28 +51,31 @@ Battery life is about three days of daily use with these settings.
 
 ## Editing the keymap live
 
-Plug the left half into USB and open the
-[ZMK Next Configurator](https://github.com/rleyvasal/zmk-next-configurator) in
-a Chromium-based browser. It runs from a local server on your computer, and
-nothing is uploaded. Click a key to change what it does, including hold-taps,
-combos, macros and layers, and **Live Apply** writes the change to the keyboard
-without a new firmware build. The configurator can also load a `.keymap` from
-GitHub or a file, and download the edited one.
+Plug the left half into USB, open the
+**[ZMK Next Configurator](https://rleyvasal.github.io/zmk-next-configurator/)** in Chrome or Edge,
+and click **Connect**. There's nothing to install: it runs in your browser, and
+nothing is uploaded. The keyboard's own layout and keymap load. Click a key,
+then pick what it does from the palette under the keyboard; the change is
+written to the keyboard as you make it, without a new firmware build. Combos,
+homerow mod sets and macros are listed together under **Combinations**, in
+plain words. The configurator can also open a `.keymap` from GitHub or a file
+and download the edited one. To run it offline instead, download it from its
+[releases](https://github.com/rleyvasal/zmk-next-configurator/releases).
 
-![ZMK Next Configurator showing the Totem's BASE layer with homerow mods, combos and layer keys](docs/images/configurator-keymap.png)
+![ZMK Next Configurator showing the Totem's BASE layer: homerow mods in amber, combo keys in green, layer keys in purple](docs/images/configurator-keymap.png)
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/configurator-key-editor.png" alt="Editing a homerow hold-tap: hold Shift, tap S"></td>
-<td width="50%"><img src="docs/images/configurator-nav-layer.png" alt="The NAV layer: arrows, scroll, mouse buttons and navigation keys"></td>
+<td width="50%"><img src="docs/images/configurator-key-editor.png" alt="Editing a homerow hold-tap: hold Shift, tap S, with the key palette under the keyboard"></td>
+<td width="50%"><img src="docs/images/configurator-combinations.png" alt="The Combinations list: homerow mod sets and combos such as Q + W for Esc"></td>
 </tr>
 <tr>
-<td>Select a key to edit its behavior, hold and tap.</td>
-<td>One tab per layer; the NAV layer has arrows, scrolling and mouse buttons.</td>
+<td>Select a key; what it does, and the keys you can put there, open below.</td>
+<td>Combos, homerow mod sets and macros in one list, in plain words.</td>
 </tr>
 </table>
 
-Screenshots show the Totem profile with a sample Totem keymap loaded. With the
+Screenshots show this repo's `config/totem.keymap` opened from a file. With the
 keyboard connected, the configurator also shows its log and battery levels.
 
 ## Battery in the macOS menu bar
@@ -150,9 +153,11 @@ you don't need anything from this repo.
 Studio locking is off in this build (`CONFIG_ZMK_STUDIO_LOCKING=n`), so Q + B
 only matters if you turn it on.
 
-The keymap has no bond-clear keys on purpose. To clear a profile, assign
-`&bt BT_CLR` to a key temporarily in the configurator, or use the settings
-reset image.
+The keymap has no bond-clear keys on purpose. To clear one profile (for example
+after changing laptops), open **Keys → Bluetooth & USB** in the configurator
+and use **Forget one profile**: it lends a key to `&bt BT_CLR`, tells you what
+to press, and puts the key back. To clear everything, use the settings reset
+image.
 
 ## Switching computers
 
